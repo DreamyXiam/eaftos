@@ -1,0 +1,45 @@
+" Requires `:installlnative` to use
+" Import: `:source <file>` or set `XDG_CONFIG_HOME`
+" Export: `:mktridactylrc`
+
+" General Settings
+set configversion 2.0
+set update.lastchecktime 1798296701737
+
+" Binds
+unbind >>
+bind > tabmove +1
+unbind tj
+bind <C-j> tabmove +1
+bind <C-k> tabmove -1
+unbind <<
+
+" YouTube
+unbindurl youtube.com f
+unbindurl youtube.com t
+unbindurl youtube.com .
+unbindurl youtube.com >
+
+" Other Google Services
+unbindurl calendar.google.com w
+unbindurl calendar.google.com m
+
+" This binds 'c' to copy codes available in emails
+bindurl mail.google.com c js [...document.querySelectorAll('button,[role="button"]')].find(e => e.innerText.includes("Copy code"))?.click()
+unbindurl mail.google.com r
+unbindurl mail.google.com a
+unbindurl mail.google.com j
+unbindurl mail.google.com k
+unbindurl mail.google.com l
+bindurl mail.google.com gi js location.hash = "inbox"
+bindurl mail.google.com ga js location.hash = "all"
+bindurl mail.google.com gt js location.hash = "sent"
+
+" Misc websites with small bind counts
+unbindurl beacon.tv f
+unbindurl beacon.tv m
+unbindurl claude.ai d
+unbindurl fin.matthewpogue.com f
+
+" For syntax highlighting see https://github.com/tridactyl/vim-tridactyl
+" vim: set filetype=tridactyl
