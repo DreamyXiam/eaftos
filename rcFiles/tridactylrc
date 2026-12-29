@@ -36,7 +36,7 @@ bindurl mail.google.com ga js location.hash = "all"
 bindurl mail.google.com gt js location.hash = "sent"
 
 " Misc websites with small bind counts
-unbindurl beacon.tv f
+bindurl beacon.tv f js document.querySelector('.jw-icon-fullscreen')?.click()
 unbindurl beacon.tv m
 unbindurl claude.ai d
 unbindurl fin.matthewpogue.com f
