@@ -19,8 +19,19 @@ EOM
 . "$HOME"/.eaftos/config/install.sh
 
 # Writing to rc file if commands aren't there
-grep "$VAR" $runCommandsFile >> /dev/null
+[ -f "$runCommandsFile" ] || touch "$runCommandsFile"
+grep "$VAR" "$runCommandsFile" >> /dev/null
 if [[ $? != 0 ]]; then # Our message is not in the file, as grep did not find it.
-  echo "" >> $runCommandsFile
-  echo "$VAR" >> $runCommandsFile
+  echo "" >> "$runCommandsFile"
+  echo "$VAR" >> "$runCommandsFile"
+fi
+
+# Ensure login shells load ~/.bashrc when no standard bash profile file exists
+if [ ! -f "$HOME/.bash_profile" ] && [ ! -f "$HOME/.bash_login" ] && [ ! -f "$HOME/.profile" ]; then
+  cat << 'EOM' > "$HOME/.bash_profile"
+# Load ~/.bashrc for login shells
+if [ -f "$HOME/.bashrc" ]; then
+  . "$HOME/.bashrc"
+fi
+EOM
 fi
